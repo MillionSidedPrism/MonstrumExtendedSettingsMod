@@ -572,6 +572,7 @@ namespace MonstrumExtendedSettingsMod
                     numberOfHunters = new MESMSetting<int>("Number of Hunters", "The number of Hunters to spawn", 0, true, true).userValue;
                     numberOfFiends = new MESMSetting<int>("Number of Fiends", "The number of Fiends to spawn", 0, true, true).userValue;
                     MESMSetting<int> numberOfSparkiesMESM = new MESMSetting<int>("Number of Sparkies", "The number of Sparkies to spawn. Requires the Add Sparky To The Game setting to be enabled", 0, true, true); // Create a MESMSetting first to allow for value verification.
+                    MESMSetting<int> numberOfWretchesMESM = new MESMSetting<int>("Number of Wretches", "The number of Wretches to spawn. Requires the Add Sparky To The Game setting to be enabled", 0, true, true);
                     //MESMSetting<int> numberOfSmokeMonstersMESM = new MESMSetting<int>("Number of Smoke Monsters", "The number of Smoke Monsters to spawn. Requires the Add Smoke Monster To The Game setting to be enabled", 0, true, true); // Create a MESMSetting first to allow for value verification.
                     // Use either of the below, not both.
                     useSparky = new MESMSetting<bool>("Add Sparky To The Game", "Adds an interpretation of the pre-alpha monster called Sparky to the game as a possible monster. Requires a restart to change", false).userValue; //AssignTrueBoolOnlyWhenFirstTimeReadingSettings(ref useSparky, Convert.ToBoolean(FindSetting("Add Sparky To The Game"))); // Not using this anymore
@@ -580,6 +581,7 @@ namespace MonstrumExtendedSettingsMod
                         numberOfSparkiesMESM.userValue = 0; // Force the number of Sparkies to be 0 if useSparky is not true.
                     }
                     numberOfSparkies = numberOfSparkiesMESM.userValue;
+                    numberOfWretches = numberOfWretchesMESM.userValue;
                     customSparkyMusic = new MESMSetting<bool>("Use Custom Sparky Music", "Uses custom music for Sparky by Birdbonanza. If disabled, Brute music is used instead", true, false, true).userValue;
                     customSparkyModel = new MESMSetting<bool>("Use Indev Sparky Model", "Uses a custom model for Sparky made by Naiden with placeholder animations. The monster will not function normally", false, false, true).userValue;
                     //sparkyDebugLight = new MESMSetting<bool>("Use Sparky Debug Light", "Gives Sparky a special secondary light when using the indev model that shows the location and direction of their vision component", false, false, true).userValue;
@@ -593,7 +595,7 @@ namespace MonstrumExtendedSettingsMod
                     }
                     */
                     numberOfSmokeMonsters = 0;//numberOfSmokeMonstersMESM.userValue;
-                    numberOfMonsters = numberOfRandomMonsters + numberOfBrutes + numberOfHunters + numberOfFiends + numberOfSparkies;
+                    numberOfMonsters = numberOfRandomMonsters + numberOfBrutes + numberOfHunters + numberOfFiends + numberOfSparkies + numberOfWretches;
                     disableRandomBrute = new MESMSetting<bool>("Disable Random Brute", "Stops Brute from being selected as a random monster", false).userValue;
                     disableRandomHunter = new MESMSetting<bool>("Disable Random Hunter", "Stops Hunter from being selected as a random monster", false, false, true).userValue;
                     disableRandomFiend = new MESMSetting<bool>("Disable Random Fiend", "Stops Fiend from being selected as a random monster", false, false, true).userValue;
@@ -3730,6 +3732,7 @@ namespace MonstrumExtendedSettingsMod
             public static int numberOfHunters;
             public static int numberOfFiends;
             public static int numberOfSparkies;
+            public static int numberOfWretches;
             public static int numberOfSmokeMonsters;
             public static bool useSparky;
             public static bool customSparkyMusic; // Custom Sparky music.
@@ -4087,7 +4090,7 @@ namespace MonstrumExtendedSettingsMod
             public static bool showingPriorityText = false;
 
             // Readonly Reference Variables
-            public static readonly string[] monsterNames = new string[] { "Brute", "Hunter", "Fiend", "Sparky", "SparkyBrute" }; // SparkyBrute is only there for the death screens.
+            public static readonly string[] monsterNames = new string[] { "Brute", "Hunter", "Fiend", "Sparky", "SparkyBrute", "Wretch" }; // SparkyBrute is only there for the death screens.
             public static readonly string[] spawnableMonsters = new string[] { "Brute", "Hunter", "Fiend" };
         }
 

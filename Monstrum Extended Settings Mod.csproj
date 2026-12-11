@@ -54,6 +54,7 @@
     <Compile Include="MultiplayerMode.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SparkyMode.cs" />
+    <Compile Include="WretchMode.cs" />
     <Compile Include="SmokeMonster.cs" />
     <Compile Include="Utilities.cs" />
     <Compile Include="VirtualAudioListener.cs" />

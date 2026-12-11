@@ -3841,6 +3841,10 @@ namespace MonstrumExtendedSettingsMod
                             {
                                 monsterList.Add(SmokeMonster.CreateSmokeMonster(monsterSelection));
                             }
+                            else if (i < ModSettings.numberOfRandomMonsters + ModSettings.numberOfBrutes + ModSettings.numberOfHunters + ModSettings.numberOfFiends + ModSettings.numberOfSparkies + ModSettings.numberOfSmokeMonsters + ModSettings.numberOfWretches)
+                            {
+                                monsterList.Add(Wretch.CreateWretch(monsterSelection).gameObject);
+                            }
 
                             monsterListMonsterComponents.Add(monsterList[i].GetComponent<Monster>());
                             monsterInstanceIDtoMonsterNumberDict.Add(monsterListMonsterComponents[i].GetInstanceID(), i);
