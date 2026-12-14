@@ -57,6 +57,14 @@ namespace MonstrumExtendedSettingsMod
                     Debug.Log("Does Brute use root motion? " + monsterAnimator.applyRootMotion);
                     monsterAnimator.applyRootMotion = true;
                     SkinnedMeshRenderer monsterSMR = this.gameObject.GetComponentInChildren<SkinnedMeshRenderer>();
+                    AnimationLayerController animationLayerController = this.gameObject.GetComponent<AnimationLayerController>();
+                    animationLayerController.HeadLayer = 0;
+                    animationLayerController.RoomSearchLayer = 0;
+                    animationLayerController.LeftArmLayer = 0;
+                    animationLayerController.RightArmLayer = 0;
+                    animationLayerController.DoorOpenLayer = 2;
+                    animationLayerController.AttackLayer = 3;
+                    
 
                     monsterSMR.sharedMesh = wretchSkinnedMeshRenderer.sharedMesh; // I don't think it is recommended to edit anything using sharedMesh. Does this break other Brute models?
                     monsterSMR.bones = wretchSkinnedMeshRenderer.bones;
