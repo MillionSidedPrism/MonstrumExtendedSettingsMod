@@ -31,7 +31,10 @@ namespace MonstrumExtendedSettingsMod
 
                 // Change Brute Wretch's Light
                 Light[] lights = monster.GetComponentsInChildren<Light>();
-                bruteEyes = new Light[] { lights[4] /*Brute's left eye*/, lights[5] /*Brute's right eye*/ };
+                foreach (Light light in lights)
+                {
+                    light.enabled = false;
+                }
 
                 // Wretch with Model
                 WretchMode.LoadWretchModel();
