@@ -631,6 +631,9 @@ namespace MonstrumExtendedSettingsMod
                     monsterRotationSpeedMultiplier = new MESMSetting<float>("Monster Rotation Speed Multiplier", "Changes the rotation speed of a monster", 1f, true).userValue;
                     varyingMonsterSizes = new MESMSetting<bool>("Varying Monster Sizes", "Slightly changes the scale of each monster", false).userValue;
                     customMonsterScale = new MESMSetting<float>("Custom Monster Scale", "Change the scale of a monster. Hitbox and speed scale alongside this. Making a monster too small or too big can impede its movement", 1).userValue;
+                    selectedBruteSkin = new MESMSettingMultipleChoice("Custom Brute Skin", "Changes the Brute's appearance to an alternate look packaged with MESM", "Default", new string[] { "Default", "Snow", "Super" }, false, false).userValue;
+                    //selectedHunterSkin = new MESMSettingMultipleChoice("Custom Hunter Skin", "Changes the Hunter's appearance to an alternate look packaged with MESM", "Default", new string[] { "Default", "Glacial" }, false, false).userValue;
+                    //selectedFiendSkin = new MESMSettingMultipleChoice("Custom Fiend Skin", "Changes the Fiend's appearance to an alternate look packaged with MESM", "Default", new string[] { "Default" }, false, false).userValue;
                     bruteChaseSpeedBuff = new MESMSetting<bool>("Brute Chase Speed Buff", "Lets the Brute gradually go beyond its normal maximum speed when running at its highest speed during a chase, which lets the Brute be faster when running along straight paths", false).userValue;
                     bruteChaseSpeedBuffMultiplier = new MESMSetting<float>("Brute Chase Speed Buff Multiplier", "Defines how much faster than the normal chasing speed the Brute can get", 1.35f, false, true).userValue;
                     bruteChaseSpeedBuffRate = new MESMSetting<float>("Brute Chase Speed Buff Rate", "Defines how quickly the chase speed buff is applied", 0.33f, false, true).userValue;
@@ -3765,6 +3768,9 @@ namespace MonstrumExtendedSettingsMod
             public static float monsterRotationSpeedMultiplier;
             public static bool varyingMonsterSizes;
             public static float customMonsterScale;
+            public static string selectedBruteSkin;
+            public static string selectedHunterSkin;
+            public static string selectedFiendSkin;
             public static bool bruteChaseSpeedBuff;
             public static float bruteChaseSpeedBuffMultiplier;
             public static float bruteChaseSpeedBuffRate;

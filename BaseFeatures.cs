@@ -5704,6 +5704,92 @@ namespace MonstrumExtendedSettingsMod
                         monster.audSource2.mute = true;
                     }
                 }
+                // Custom Monster Skins
+                switch (monster.monsterType)
+                {
+                    case "Brute":
+                    {
+                        switch (ModSettings.selectedBruteSkin)
+                        {
+                            case "Snow":
+                            {
+                                LoadMonsterSkin("GlacialHunterOuter", "MonsterLow1:RetopRefCoat08", monster);
+                                break;
+                            }
+                            case "Super":
+                            {
+                                LoadMonsterSkin("GlacialHunterOuter", "MonsterLow1:RetopRefCoat08", monster);
+                                break;
+                            }
+                            default:
+                            {
+                                break;
+                            }
+                        }
+                        break;
+                    }
+                    case "Hunter":
+                    {
+                        switch (ModSettings.selectedHunterSkin)
+                        {
+                            case "Glacial":
+                            {
+                                LoadMonsterSkin("GlacialHunterOuter", "Hunter_Rig_Base:Monster02_LowRetop05", monster);
+                                LoadMonsterSkin("GlacialHunterInner", "Hunter_Rig_Base:Monster02_LowInsides01_02", monster);
+                                break;
+                            }
+                            default:
+                            {
+                                break;
+                            }
+                        }
+                        break;
+                    }
+                    case "Fiend":
+                    {
+                        switch (ModSettings.selectedFiendSkin)
+                        {
+                            case "Tundra":
+                            {
+                                LoadMonsterSkin("GlacialHunterOuter", "Fiend_Base_Rig:Body", monster);
+                                LoadMonsterSkin("GlacialHunterOuter", "Fiend_Base_Rig:Eyes", monster);
+                                LoadMonsterSkin("GlacialHunterOuter", "Fiend_Base_Rig:TeethNew", monster);
+                                break;
+                            }
+                            default:
+                            {
+                                break;
+                            }
+                        }
+                        break;
+                    }
+                    default:
+                    {
+                        break;
+                    }
+                }
+            }
+            private static void LoadMonsterSkin(string materialName, string meshName, Monster monster)
+            {
+                UnityEngine.Object[] monsterSkinAssetBundle = Utilities.LoadAssetBundle("monsterskins");
+                SkinnedMeshRenderer[] monsterMeshes = monster.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+                foreach (SkinnedMeshRenderer searchMesh in monsterMeshes)
+                {
+                    Debug.Log("searchMesh " + searchMesh.name);
+                    if (searchMesh.name == meshName)
+                    {
+                        Debug.Log("Found Mesh");
+                        foreach (Material material in monsterSkinAssetBundle)
+                        {
+                            Debug.Log("material " + material.name);
+                            if (material.name == materialName)
+                            {
+                                Debug.Log(searchMesh.name + " set to material " + material.name);
+                                searchMesh.material = material;
+                            }
+                        }
+                    }
+                }
             }
 
             /*----------------------------------------------------------------------------------------------------*/
