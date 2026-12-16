@@ -294,6 +294,24 @@ namespace MonstrumExtendedSettingsMod
                 }
             }
         }
+
+        /*----------------------------------------------------------------------------------------------------*/
+        // ~WretchScentTracking
+        class WretchScentTracking
+        {
+            void Awake()
+            {
+                
+            }
+            void Start()
+            {
+            
+            }
+            void CheckScentBubble()
+            {
+
+            }
+        }
     }
 }
             /*
