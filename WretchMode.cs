@@ -297,20 +297,30 @@ namespace MonstrumExtendedSettingsMod
 
         /*----------------------------------------------------------------------------------------------------*/
         // ~WretchScentTracking
-        class WretchScentTracking
+        public class WretchScentTracking : MonoBehaviour
         {
-            void Awake()
-            {
-                
-            }
             void Start()
             {
-            
+                playerLocation = References.Player.transform;
+                wretchCheckInterval = UnityEngine.Random.Range(ModSettings.wretchScentTrackingMinInterval, ModSettings.wretchScentTrackingMaxInterval);
+                Invoke("CheckScentBubble", wretchCheckInterval);
             }
             void CheckScentBubble()
             {
-
+                if (Vector3.Distance(playerLocation.position, scentBubbleLocation) < ModSettings.wretchScentTrackingRadius)
+                {
+                    //Start Scent Hunt
+                }
+                else
+                {
+                    wretchCheckInterval = UnityEngine.Random.Range(ModSettings.wretchScentTrackingMinInterval, ModSettings.wretchScentTrackingMaxInterval);
+                    Invoke("CheckScentBubble", wretchCheckInterval);
+                }
             }
+
+            private float wretchCheckInterval;
+            private Vector3 scentBubbleLocation;
+            private Transform playerLocation;
         }
     }
 }
