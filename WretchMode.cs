@@ -17,6 +17,8 @@ namespace MonstrumExtendedSettingsMod
             {
                 MESMMonster mESMMonster = CreateMESMMonster(monsterSelection, Monster.MonsterTypeEnum.Brute);
                 mESMMonster.gameObject.AddComponent<Wretch>();
+                mESMMonster.gameObject.AddComponent<WretchScentTrackingAbility>();
+                mESMMonster.gameObject.AddComponent<WretchCloakingAbility>();
                 return mESMMonster;
             }
 
@@ -296,8 +298,8 @@ namespace MonstrumExtendedSettingsMod
         }
 
         /*----------------------------------------------------------------------------------------------------*/
-        // ~WretchScentTracking
-        public class WretchScentTracking : MonoBehaviour
+        // ~WretchScentTrackingAbility
+        public class WretchScentTrackingAbility : MonoBehaviour
         {
             void Start()
             {
@@ -310,6 +312,7 @@ namespace MonstrumExtendedSettingsMod
                 if (Vector3.Distance(playerLocation.position, scentBubbleLocation) < ModSettings.wretchScentTrackingRadius)
                 {
                     //Start Scent Hunt
+                    Debug.Log("Wretch started hunt!");
                 }
                 else
                 {
@@ -321,6 +324,47 @@ namespace MonstrumExtendedSettingsMod
             private float wretchCheckInterval;
             private Vector3 scentBubbleLocation;
             private Transform playerLocation;
+        }
+
+        /*----------------------------------------------------------------------------------------------------*/
+        // ~WretchCloakingAbility
+        public class WretchCloakingAbility : MonoBehaviour
+        {
+            void Start()
+            {
+                wretchMesh = this.GetComponent<SkinnedMeshRenderer>();
+                defaultMaterial = wretchMesh.material;
+                cloakSpeed = 3f;
+            }
+
+            void Update()
+            {
+                if (shouldCloak)
+                {
+                    cloakFac = Mathf.Clamp(cloakFac + (Time.deltaTime * cloakSpeed), 0, 1 - ModSettings.wretchCloakOpacity);
+                }
+                else
+                {
+                    cloakFac = Mathf.Clamp(cloakFac - (Time.deltaTime * cloakSpeed), 0, 1 - ModSettings.wretchCloakOpacity);
+                }
+                if (cloakFac == 0f)
+                {
+                    wretchMesh.material = defaultMaterial;
+                }
+                else
+                {
+                    wretchMesh.material = cloakedMaterial;
+                    wretchMesh.material.SetColor("_Color", Color.Lerp(new Color(1f, 1f, 1f, 1f), new Color(1f, 1f, 1f, 0f), cloakFac));
+                    wretchMesh.material.SetFloat ("_BumpScale", 1f + cloakFac * 5);
+                    wretchMesh.material.SetColor ("_SpecColor", Color.Lerp(new Color(0.2f, 0.2f, 0.2f), Color.white, cloakFac));
+                }
+            }
+            private SkinnedMeshRenderer wretchMesh;
+	        public bool shouldCloak;
+	        public float cloakFac;
+	        public float cloakSpeed;
+	        public Material defaultMaterial;
+	        public Material cloakedMaterial;
         }
     }
 }
