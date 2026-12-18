@@ -838,15 +838,15 @@ namespace MonstrumExtendedSettingsMod
                     }
                     // Wretch Settings
                     wretchDifficultyPreset = new MESMSettingMultipleChoice("Wretch Difficulty Preset", "Allows for various statistics presets to be used for the Wretch. Can be User, Easy, Medium or Hard. Medium uses the default statistics", "User", new string[] { "User", "Easy", "Medium", "Hard" }).userValue;
-                    MESMSetting<float> wretchLungeMinRangeMESM = new MESMSetting<float>("Wretch Lunge Minimum Range", "Sets the minimum range in metres from which the Wretch can lunge. Each corridor piece is 2 meters", 5f, false, true);
                     MESMSetting<float> wretchLungeMaxRangeMESM = new MESMSetting<float>("Wretch Lunge Maximum Range", "Sets the maximum range in metres from which the Wretch can lunge. Each corridor piece is 2 meters", 24f, false, true);
+                    MESMSetting<float> wretchLungeMinRangeMESM = new MESMSetting<float>("Wretch Lunge Minimum Range", "Sets the minimum range in metres from which the Wretch can lunge. Each corridor piece is 2 meters", 5f, false, true);
                     MESMSetting<float> wretchLungeCooldownMESM = new MESMSetting<float>("Wretch Lunge Cooldown", "Defines the cooldown of the Wretch's lunge", 30f, false, true);
                     MESMSetting<float> wretchLungeSpeedMESM = new MESMSetting<float>("Wretch Lunge Speed", "Defines the speed at which the Wretch lunges at, in metres per second", 6f, false, true);
                     MESMSetting<float> wretchCloakOpacityMESM = new MESMSetting<float>("Wretch Cloak Opacity", "Defines how visible the Wretch will be while cloaked", 0.05f, false, true);
                     wretchPermanentCloak = new MESMSetting<bool>("Wretch Permanent Cloak", "Enabling this setting will cause the Wretch to always be cloaked, even when not hunting", false).userValue;
                     MESMSetting<float> wretchScentTrackingRadiusMESM = new MESMSetting<float>("Wretch Scent Tracking Radius", "Add description later", 24f, false, true);
-                    MESMSetting<float> wretchScentTrackingMinIntervalMESM = new MESMSetting<float>("Wretch Scent Tracking Minimum Interval", "Add description later", 25f, false, true);
                     MESMSetting<float> wretchScentTrackingMaxIntervalMESM = new MESMSetting<float>("Wretch Scent Tracking Maximum Interval", "Add description later", 40f, false, true);
+                    MESMSetting<float> wretchScentTrackingMinIntervalMESM = new MESMSetting<float>("Wretch Scent Tracking Minimum Interval", "Add description later", 25f, false, true);
                     MESMSetting<float> wretchScentHuntDurationMESM = new MESMSetting<float>("Wretch Hunt Duration", "Add description later", 40f, false, true);
 
                     switch (ModSettings.wretchDifficultyPreset)
