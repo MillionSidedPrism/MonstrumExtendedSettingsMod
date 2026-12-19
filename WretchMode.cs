@@ -42,7 +42,7 @@ namespace MonstrumExtendedSettingsMod
                 WretchMode.LoadWretchModel();
 
                 // Wretch Music
-                // WretchMode.LoadWretchMusic();
+                WretchMode.LoadWretchMusic();
 
                 if (true)
                 {
@@ -287,6 +287,44 @@ namespace MonstrumExtendedSettingsMod
                             {
                                 wretchCloakMaterial = wretchMaterial;
                             }
+                        }
+                    }
+                }
+                catch
+                {
+                    Debug.Log("Error assigning Wretch Asset Bundle");
+                }
+            }
+            public static void LoadWretchMusic()
+            {
+                try
+                {
+                    if (wretchAudioClips == null)
+                    {
+                        UnityEngine.Object[] wretchAssetBundleObjects = Utilities.LoadAssetBundle("wretchmusic");
+                        try
+                        {
+                            foreach (UnityEngine.Object wretchObject in wretchAssetBundleObjects)
+                            {
+                                Debug.Log("Wretch object from asset bundle is called " + wretchObject.name + " and has type " + wretchObject.GetType());
+
+                                try
+                                {
+                                    if (wretchAudioClips == null)
+                                    {
+                                        wretchAudioClips = new List<AudioClip>();
+                                    }
+                                    wretchAudioClips.Add((AudioClip)wretchObject);
+                                }
+                                catch (Exception e)
+                                {
+                                    Debug.Log("Error while loading Wretch object:\n" + e.ToString());
+                                }
+                            }
+                        }
+                        catch
+                        {
+                            Debug.Log("Error when trying to analyse objects from Wretch Asset Bundle");
                         }
                     }
                 }
