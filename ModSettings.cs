@@ -838,6 +838,7 @@ namespace MonstrumExtendedSettingsMod
                     }
                     // Wretch Settings
                     wretchDifficultyPreset = new MESMSettingMultipleChoice("Wretch Difficulty Preset", "Allows for various statistics presets to be used for the Wretch. Can be User, Easy, Medium or Hard. Medium uses the default statistics", "User", new string[] { "User", "Easy", "Medium", "Hard" }).userValue;
+                    MESMSetting<float> wretchDamagePercentageMESM = new MESMSetting<float>("Wretch Damage Percentage", "Percentage of damage the Wretch should deal when attacking the Player", 50f, false, true);
                     MESMSetting<float> wretchLungeMaxRangeMESM = new MESMSetting<float>("Wretch Lunge Maximum Range", "Sets the maximum range in metres from which the Wretch can lunge. Each corridor piece is 2 meters", 24f, false, true);
                     MESMSetting<float> wretchLungeMinRangeMESM = new MESMSetting<float>("Wretch Lunge Minimum Range", "Sets the minimum range in metres from which the Wretch can lunge. Each corridor piece is 2 meters", 5f, false, true);
                     MESMSetting<float> wretchLungeCooldownMESM = new MESMSetting<float>("Wretch Lunge Cooldown", "Defines the cooldown of the Wretch's lunge", 30f, false, true);
@@ -874,6 +875,7 @@ namespace MonstrumExtendedSettingsMod
                                 wretchScentTrackingMinInterval = wretchScentTrackingMinIntervalMESM.userValue;
                                 wretchScentTrackingMaxInterval = wretchScentTrackingMaxIntervalMESM.userValue;
                                 wretchScentHuntDuration = wretchScentHuntDurationMESM.userValue;
+                                wretchDamagePercent = wretchDamagePercentageMESM.userValue;
                                 break;
                             }
                     }
@@ -3876,6 +3878,7 @@ namespace MonstrumExtendedSettingsMod
             public static float wretchScentTrackingMinInterval;
             public static float wretchScentTrackingMaxInterval;
             public static float wretchScentHuntDuration;
+            public static float wretchDamagePercent;
             public static string wretchDifficultyPreset;
             // Gamemode Settings Variables
             public static bool enableMultiplayer;
