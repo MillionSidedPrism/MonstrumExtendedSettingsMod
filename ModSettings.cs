@@ -2567,7 +2567,7 @@ namespace MonstrumExtendedSettingsMod
 
                     Debug.Log($"Assigning custom music to be from music pack {musicPackNumber}.");
 
-                    List<string> monsterNames = new List<string> { "Brute", "Hunter", "Fiend" };
+                    List<string> monsterNames = new List<string> { "Brute", "Hunter", "Fiend", "Wretch" };
                     if (customSparkyMusic)
                     {
                         monsterNames.Add("Sparky");
