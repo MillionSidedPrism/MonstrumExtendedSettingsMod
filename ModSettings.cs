@@ -854,14 +854,44 @@ namespace MonstrumExtendedSettingsMod
                     {
                         case "Easy":
                             {
+                                wretchLungeMinRange = 10f;
+                                wretchLungeMaxRange = 30f;
+                                wretchLungeCooldown = 60f;
+                                wretchLungeSpeed = 4f;
+                                wretchCloakOpacity = 0.1f;
+                                wretchScentTrackingRadius = 15f;
+                                wretchScentTrackingMinInterval = 30f;
+                                wretchScentTrackingMaxInterval = 60f;
+                                wretchScentHuntDuration = 20f;
+                                wretchDamagePercent = 25f;
                                 break;
                             }
                         case "Medium":
                             {
+                                wretchLungeMinRange = wretchLungeMinRangeMESM.defaultValue;
+                                wretchLungeMaxRange = wretchLungeMaxRangeMESM.defaultValue;
+                                wretchLungeCooldown = wretchLungeCooldownMESM.defaultValue;
+                                wretchLungeSpeed = wretchLungeSpeedMESM.defaultValue;
+                                wretchCloakOpacity = wretchCloakOpacityMESM.defaultValue;
+                                wretchScentTrackingRadius = wretchScentTrackingRadiusMESM.defaultValue;
+                                wretchScentTrackingMinInterval = wretchScentTrackingMinIntervalMESM.defaultValue;
+                                wretchScentTrackingMaxInterval = wretchScentTrackingMaxIntervalMESM.defaultValue;
+                                wretchScentHuntDuration = wretchScentHuntDurationMESM.defaultValue;
+                                wretchDamagePercent = wretchDamagePercentageMESM.defaultValue;
                                 break;
                             }
                         case "Hard":
                             {
+                                wretchLungeMinRange = 3f;
+                                wretchLungeMaxRange = 60f;
+                                wretchLungeCooldown = 10f;
+                                wretchLungeSpeed = 10f;
+                                wretchCloakOpacity = 0f;
+                                wretchScentTrackingRadius = 30f;
+                                wretchScentTrackingMinInterval = 15f;
+                                wretchScentTrackingMaxInterval = 25f;
+                                wretchScentHuntDuration = 60f;
+                                wretchDamagePercent = 100f;
                                 break;
                             }
                         default:
