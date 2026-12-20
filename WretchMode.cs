@@ -91,7 +91,7 @@ namespace MonstrumExtendedSettingsMod
                     */
 
                     GameObject cameraTransformGameObject = new GameObject("Wretch Camera Transform");
-                    cameraTransformGameObject.transform.SetParent(lights[4].transform.parent);
+                    cameraTransformGameObject.transform.SetParent(transform.FindChild("Head"));
                     cameraTransformGameObject.transform.localPosition = Vector3.zero;
                     monster.EyeVision.GetComponentInChildren<FollowTransform2>().TranToFollow = cameraTransformGameObject.transform;
 
