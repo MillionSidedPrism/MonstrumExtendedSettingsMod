@@ -119,16 +119,6 @@ namespace MonstrumExtendedSettingsMod
                     // Set their starting colour.
                 }
             }
-
-            void Update()
-            {
-
-            }
-
-            Light[] bruteEyes;
-            Material[] wretchEyes;
-            public float aggroTimer;
-            static float upperLimit = 0.84f;
             MState mState;
         }
 
