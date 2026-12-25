@@ -27,8 +27,8 @@ namespace MonstrumExtendedSettingsMod
 
     public partial class ExtendedSettingsModScript
     {
-        public const string VERSION = "7.1";
-        public const string VERSION_WITH_TEXT = VERSION;
+        public const string VERSION = "8.0";
+        public const string VERSION_WITH_TEXT = "8.0 Wretch Indev";
 
         public abstract class MESMSetting
         {
