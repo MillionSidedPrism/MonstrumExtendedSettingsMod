@@ -86,14 +86,14 @@ namespace MonstrumExtendedSettingsMod
                     monster.MainCollider.radius = 0.22f; // Use a thinner collider to reduce the chance of getting stuck.
                     monster.MainCollider.center += new Vector3(0f, 0.15f, 0f); // Raise collider center slightly to prevent getting stuck at the bottom of stairs.
 
+                    GameObject cameraTransformGameObject = new GameObject("Wretch Camera Transform");
+                    cameraTransformGameObject.transform.SetParent(monster.transform);
+                    cameraTransformGameObject.transform.localPosition = new Vector3(0f, 1f, 0f);
+                    monster.EyeVision.GetComponentInChildren<FollowTransform2>().TranToFollow = cameraTransformGameObject.transform;
+
                     /*
                     Debug.Log("Eye Light Position: " + lights[4].transform.position + " | EyeVision Position: " + monster.EyeVision.transform.position + " | LocalPosition: " + monster.EyeVision.transform.localPosition + " | EV GO P: " + monster.EyeVision.gameObject.transform.position + " | EV GO LP: " + monster.EyeVision.gameObject.transform.localPosition);
                     */
-
-                    GameObject cameraTransformGameObject = new GameObject("Wretch Camera Transform");
-                    cameraTransformGameObject.transform.SetParent(transform.FindChild("Head"));
-                    cameraTransformGameObject.transform.localPosition = Vector3.zero;
-                    monster.EyeVision.GetComponentInChildren<FollowTransform2>().TranToFollow = cameraTransformGameObject.transform;
 
                     /*
                     Debug.Log("Eye Light Position: " + lights[4].transform.position + " | EyeVision Position: " + monster.EyeVision.transform.position + " | LocalPosition: " + monster.EyeVision.transform.localPosition + " | EV GO P: " + monster.EyeVision.gameObject.transform.position + " | EV GO LP: " + monster.EyeVision.gameObject.transform.localPosition);
