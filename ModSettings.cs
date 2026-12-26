@@ -588,6 +588,7 @@ namespace MonstrumExtendedSettingsMod
                     //sparkyDebugLightSmallerAngle = new MESMSetting<bool>("Smaller Debug Light Angle", "Makes the spot angle of the light smaller to make it easier to see exactly where the vision is positioned", false, false, true).userValue;
 
                     useSmokeMonster = false; //new MESMSetting<bool>("Add Smoke Monster To The Game", "Adds a Fiend-like monster to the game that prefers using mysterious smoke to take out the player to direct confrontation. Requires a restart to change", false).userValue;
+                    useWretch = new MESMSetting<bool>("Add Wretch To The Game", "Adds the Wretch, an original monster inspired by Monstrum's sequel. Requires a restart to change", false).userValue;
                     /*
                     if (!useSmokeMonster)
                     {

@@ -58,7 +58,7 @@ namespace MonstrumExtendedSettingsMod
             if (ModSettings.enableMod)
             {
                 BaseFeatures.InitialiseBaseFeatures();
-                if (ModSettings.numberOfMonsters > 1 || ModSettings.enableMultiplayer || ModSettings.forceManyMonstersMode || ModSettings.useSparky || ModSettings.numberOfWretches > 1)
+                if (ModSettings.numberOfMonsters > 1 || ModSettings.enableMultiplayer || ModSettings.forceManyMonstersMode || ModSettings.useSparky || ModSettings.useWretch)
                 {
                     ModSettings.startedWithMMM = true;
                     ManyMonstersMode.InitialiseManyMonstersMode();
@@ -71,17 +71,13 @@ namespace MonstrumExtendedSettingsMod
                         CrewVsMonsterMode.InitialiseCrewVsMonsterMode();
                     }
                 }
-                if (ModSettings.useSparky)
+                if (ModSettings.useSparky || ModSettings.useWretch)
                 {
                     SparkyMode.InitialiseSparkyMode();
                 }
                 if (ModSettings.useSmokeMonster)
                 {
                     SmokeMonster.InitialiseSmokeMonster();
-                }
-                if (ModSettings.numberOfWretches > 1)
-                {
-                    WretchMode.InitialiseWretchMode();
                 }
             }
             else
