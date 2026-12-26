@@ -31,11 +31,15 @@ namespace MonstrumExtendedSettingsMod
                 this.gameObject.name = "Wretch";
                 monster.monsterType = "Wretch";
 
-                // Change Brute Wretch's Light
                 Light[] lights = monster.GetComponentsInChildren<Light>();
                 foreach (Light light in lights)
                 {
-                    light.enabled = false;
+                    Destroy(light);
+                }
+                LightShafts[] lightShafts = monster.GetComponentsInChildren<LightShafts>();
+                foreach (LightShafts lightShaft in lightShafts)
+                {
+                    Destroy(lightShaft);
                 }
 
                 // Wretch with Model
